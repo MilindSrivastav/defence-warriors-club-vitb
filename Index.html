@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defence Warriors Club — VIT Bhopal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: "#FAF8F3",
+            ivoryCard: "#FFFFFF",
+            saffron: "#FF9933",
+            navy: "#000080",
+            forest: "#138808",
+            ink: "#161B26",
+            muted: "#4B5563"
+          },
+          fontFamily: {
+            serif: ["'Cormorant Garamond'", "Georgia", "serif"],
+            sans: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF8F3;
+      background-image:
+        radial-gradient(ellipse 90% 42% at 50% 0%, rgba(255, 153, 51, 0.14), transparent 72%),
+        linear-gradient(
+          180deg,
+          rgba(255, 153, 51, 0.08) 0%,
+          rgba(255, 255, 255, 0.48) 38%,
+          rgba(250, 248, 243, 0.72) 66%,
+          rgba(19, 136, 8, 0.11) 100%
+        );
+      color: #161B26;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .tricolor-bar {
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        #FF9933 0%,
+        #FF9933 33.33%,
+        #FFFFFF 33.33%,
+        #FFFFFF 66.66%,
+        #138808 66.66%,
+        #138808 100%
+      );
+    }
+
+    .tricolor-wash-hero {
+      background:
+        radial-gradient(circle at 14% 22%, rgba(255, 153, 51, 0.2), transparent 46%),
+        radial-gradient(circle at 86% 26%, rgba(19, 136, 8, 0.17), transparent 48%),
+        linear-gradient(
+          180deg,
+          rgba(255, 153, 51, 0.12) 0%,
+          rgba(255, 255, 255, 0.72) 52%,
+          rgba(19, 136, 8, 0.09) 100%
+        );
+    }
+
+    .tricolor-wash-band {
+      background: linear-gradient(
+        105deg,
+        rgba(255, 153, 51, 0.11) 0%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(19, 136, 8, 0.11) 100%
+      );
+    }
+
+    .tricolor-wash-footer {
+      background: linear-gradient(
+        90deg,
+        rgba(255, 153, 51, 0.14) 0%,
+        rgba(255, 255, 255, 0.82) 50%,
+        rgba(19, 136, 8, 0.14) 100%
+      );
+    }
+
+    .emblem-ring {
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 25%, #FFF8E7 0%, #F5E8C7 62%, #E5CE9A 100%);
+      border: 2px solid rgba(0, 0, 128, 0.22);
+      box-shadow:
+        0 0 0 4px rgba(255, 153, 51, 0.22),
+        0 0 0 8px rgba(19, 136, 8, 0.09),
+        0 14px 30px -14px rgba(0, 0, 128, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emblem-ring:hover {
+      transform: scale(1.03);
+      box-shadow:
+        0 0 0 4px rgba(255, 153, 51, 0.28),
+        0 0 0 8px rgba(19, 136, 8, 0.22),
+        0 18px 34px -14px rgba(0, 0, 128, 0.42);
+    }
+
+    .watermark-emblem {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 18rem;
+      height: 18rem;
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .watermark-emblem {
+        width: 20rem;
+        height: 20rem;
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal,
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .emblem-ring,
+      .emblem-ring:hover {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-saffron/30 selection:text-navy">
+  <main id="top">
+    <!-- Hero Section with Top Tricolor Accent & Wash -->
+    <section class="tricolor-wash-hero relative overflow-hidden border-b border-navy/10 pt-0 pb-14 sm:pb-16">
+      <div class="tricolor-bar" aria-hidden="true"></div>
+
+      <img
+        src="27403.png"
+        alt=""
+        aria-hidden="true"
+        class="watermark-emblem rounded-full object-cover"
+        onerror="this.style.display='none'"
+      />
+
+      <div class="relative mx-auto max-w-4xl px-4 pt-8 text-center sm:px-6 sm:pt-10">
+        <div class="mx-auto mb-5 flex justify-center">
+          <div class="emblem-ring h-40 w-40 sm:h-44 sm:w-44">
+            <img
+              src="27403.png"
+              alt="Defence Warriors Squad — VIT Bhopal official logo"
+              class="h-full w-full object-cover"
+              onerror="this.replaceWith(createLogoFallback('DWS', 'h-full w-full text-2xl'))"
+            />
+          </div>
+        </div>
+
+        <p class="text-xs font-semibold tracking-[0.24em] text-navy uppercase">
+          VIT Bhopal University &bull; Student Welfare Club
+        </p>
+
+        <h1 class="mt-3 font-serif text-4xl font-bold tracking-tight text-ink sm:text-6xl">
+          Defence Warriors Club
+        </h1>
+
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          A student-led campus community at VIT Bhopal dedicated to discipline, civic awareness,
+          leadership, and camaraderie inspired by India&apos;s armed forces ethos.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#registration"
+            class="inline-flex items-center justify-center rounded-full bg-navy px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy/90 focus:outline-none focus:ring-2 focus:ring-saffron focus:ring-offset-2 focus:ring-offset-ivory"
+          >
+            Student Registration
+          </a>
+          <a
+            href="#leadership"
+            class="inline-flex items-center justify-center rounded-full border border-navy/25 bg-white/90 px-6 py-2.5 text-sm font-semibold text-navy transition hover:border-saffron hover:bg-saffron/10 focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2 focus:ring-offset-ivory"
+          >
+            Leadership &amp; Faculty
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Club Scope -->
+    <section class="reveal mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div class="mb-8 text-center">
+        <p class="text-xs font-semibold tracking-[0.2em] text-forest uppercase">At a Glance</p>
+        <h2 class="mt-1 font-serif text-3xl font-bold text-ink sm:text-4xl">Verified Club Scope</h2>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-2xl border-t-4 border-saffron bg-ivoryCard/95 p-6 shadow-sm ring-1 ring-navy/10">
+          <h3 class="font-serif text-xl font-bold text-navy">Discipline &amp; Ethos</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Encourages punctuality, accountability, and structured teamwork across campus initiatives.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border-t-4 border-navy bg-ivoryCard/95 p-6 shadow-sm ring-1 ring-navy/10">
+          <h3 class="font-serif text-xl font-bold text-navy">Awareness Drives</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Hosts talks, commemorative observances, and informed discussions on defence heritage.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border-t-4 border-forest bg-ivoryCard/95 p-6 shadow-sm ring-1 ring-navy/10">
+          <h3 class="font-serif text-xl font-bold text-navy">Leadership</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Builds clear communication, peer mentorship, and collaborative event execution.
+          </p>
+        </article>
+
+        <article class="rounded-2xl border-t-4 border-navy bg-ivoryCard/95 p-6 shadow-sm ring-1 ring-navy/10">
+          <h3 class="font-serif text-xl font-bold text-navy">Campus Connect</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Operates under VIT Bhopal Student Welfare with official updates at
+            <span class="font-medium text-ink">@defence_club_vitbhopal</span>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Leadership & Faculty -->
+    <section id="leadership" class="reveal tricolor-wash-band border-y border-navy/10 py-14">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold tracking-[0.2em] text-saffron uppercase">Club Office Bearers</p>
+            <h2 class="mt-1 font-serif text-3xl font-bold text-ink sm:text-4xl">
+              Leadership &amp; Faculty
+            </h2>
+            <p class="mt-2 max-w-2xl text-sm text-muted">
+              Click any name or detail below to customize locally in this browser while preparing the
+              roster, or reset back to placeholders.
+            </p>
+          </div>
+          <button
+            id="resetLeadershipBtn"
+            type="button"
+            class="rounded-full border border-navy/25 bg-white px-4 py-2 text-xs font-semibold tracking-wide text-navy uppercase transition hover:border-navy hover:bg-navy hover:text-white"
+          >
+            Reset Placeholders
+          </button>
+        </div>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <article
+            data-role-key="president"
+            class="rounded-2xl border-t-4 border-saffron bg-ivoryCard/95 p-6 shadow-sm ring-1 ring-navy/10"
+          >
+            <p class="text-xs font-bold tracking-[0.18em] text-saffron uppercase">President</p>
+            <h3
+              contenteditable="true"
+              data-field="name"
+              class="mt-3 rounded px-1 font-serif text-2xl font-bold text-ink focus:bg-ivory focus:outline-none focus:ring-2 focus:ring-saffron"
+            >
+              Student President
+            </h3>
+            <p
+              contenteditable="true"
+              data-field="meta"
+              class="mt-2 rounded px-1 text-sm text-muted focus:bg-ivory focus:outline-none focus:ring-2 focus:ring-saffron"
+            >
+              VIT Bhopal &bull; Student Lead
+            </p>
+          </article>
+
+          <article
+            data-role-key="vicePresident"
+            class="rounded-2xl border-t-4 border-navy bg-ivoryCard/95 p-6 shadow-sm ring-1 ring-navy/10"
+          >
+            <p class="text-xs font-bold tracking-[0.18em] text-navy uppercase">Vice President</p>
+            <h3
+              contenteditable="true"
+              data-field="name"
+              class="mt-3 rounded px-1 font-serif text-2xl font-bold text-ink focus:bg-ivory focus:outline-none focus:ring-2 focus:ring-navy"
+            >
+              Student Vice President
+            </h3>
+            <p
+              contenteditable="true"
+              data-field="meta"
+              class="mt-2 rounded px-1 text-sm text-muted focus:bg-ivory focus:outline-none focus:ring-2 focus:ring-navy"
+            >
+              VIT Bhopal &bull; Operations &amp; Outreach
+            </p>
+          </article>
+
+          <article
+            data-role-key="faculty"
+            class="rounded-2xl border-t-4 border-forest bg-ivoryCard/95 p-6 shadow-sm ring-1 ring-navy/10"
+          >
+            <p class="text-xs font-bold tracking-[0.18em] text-forest uppercase">Faculty Coordinator</p>
+            <h3
+              contenteditable="true"
+              data-field="name"
+              class="mt-3 rounded px-1 font-serif text-2xl font-bold text-ink focus:bg-ivory focus:outline-none focus:ring-2 focus:ring-forest"
+            >
+              Faculty Coordinator
+            </h3>
+            <p
+              contenteditable="true"
+              data-field="meta"
+              class="mt-2 rounded px-1 text-sm text-muted focus:bg-ivory focus:outline-none focus:ring-2 focus:ring-forest"
+            >
+              VIT Bhopal &bull; Faculty Advisor
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Registration -->
+    <section id="registration" class="reveal mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <div class="rounded-3xl border border-navy/15 bg-ivoryCard/95 p-7 shadow-sm sm:p-10">
+        <div class="tricolor-bar -mx-7 -mt-7 mb-7 rounded-t-3xl sm:-mx-10 sm:-mt-10" aria-hidden="true"></div>
+
+        <p class="text-xs font-semibold tracking-[0.2em] text-navy uppercase">Membership Interest</p>
+        <h2 class="mt-1 font-serif text-3xl font-bold text-ink sm:text-4xl">Student Registration</h2>
+
+        <form id="registrationForm" class="mt-6 space-y-5" novalidate>
+          <div>
+            <label for="studentName" class="block text-sm font-semibold text-ink">
+              Full Name
+            </label>
+            <input
+              id="studentName"
+              name="studentName"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Enter your name"
+              class="mt-1.5 w-full rounded-xl border border-navy/20 bg-ivory px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-saffron/50"
+            />
+          </div>
+
+          <div>
+            <label for="regNumber" class="block text-sm font-semibold text-ink">
+              Registration Number
+            </label>
+            <input
+              id="regNumber"
+              name="regNumber"
+              type="text"
+              required
+              autocomplete="off"
+              placeholder="e.g., 24BCE10000"
+              class="mt-1.5 w-full rounded-xl border border-navy/20 bg-ivory px-4 py-3 text-sm text-ink uppercase placeholder:normal-case placeholder:text-muted/70 focus:border-navy focus:bg-white focus:outline-none focus:ring-2 focus:ring-saffron/50"
+            />
+          </div>
+
+          <p id="formError" role="alert" class="hidden text-sm font-medium text-red-700"></p>
+
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-navy/90 focus:outline-none focus:ring-2 focus:ring-saffron focus:ring-offset-2"
+          >
+            Submit
+          </button>
+        </form>
+
+        <div
+          id="submissionBanner"
+          role="status"
+          aria-live="polite"
+          class="mt-6 hidden rounded-2xl border border-forest/30 bg-forest/10 px-5 py-4 text-sm font-semibold text-forest"
+        >
+          Submissions successful
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="tricolor-wash-footer border-t border-navy/15 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+      <div>
+        <p class="font-serif text-xl font-bold text-navy">Defence Warriors Club</p>
+        <p class="text-xs text-muted">VIT Bhopal University &bull; Student Welfare</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm font-medium text-navy">
+        <a
+          href="https://vitbhopal.ac.in/student-welfare-clubs/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-saffron hover:underline"
+        >
+          Student Welfare Clubs
+        </a>
+        <a
+          href="https://www.instagram.com/defence_club_vitbhopal/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-forest hover:underline"
+        >
+          Instagram (@defence_club_vitbhopal)
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function createLogoFallback(text, sizeClasses) {
+      const span = document.createElement("span");
+      span.className = `flex items-center justify-center rounded-full bg-navy font-serif font-bold tracking-widest text-white ${sizeClasses}`;
+      span.textContent = text;
+      return span;
+    }
+
+    // Flush any previously stored registration keys on load
+    (function flushRegistrationStorage() {
+      const legacyKeys = [
+        "dwc_registrations",
+        "defence_warriors_registrations",
+        "student_registrations",
+        "registration_submissions"
+      ];
+      try {
+        legacyKeys.forEach((key) => localStorage.removeItem(key));
+      } catch (_) {}
+    })();
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    // Editable leadership placeholders with localStorage persistence & reset
+    const LEADERSHIP_STORAGE_KEY = "dwc_leadership_v1";
+    const defaultLeadership = {
+      president: {
+        name: "Student President",
+        meta: "VIT Bhopal • Student Lead"
+      },
+      vicePresident: {
+        name: "Student Vice President",
+        meta: "VIT Bhopal • Operations & Outreach"
+      },
+      faculty: {
+        name: "Faculty Coordinator",
+        meta: "VIT Bhopal • Faculty Advisor"
+      }
+    };
+
+    const roleCards = document.querySelectorAll("[data-role-key]");
+
+    function applyLeadership(data) {
+      roleCards.forEach((card) => {
+        const key = card.getAttribute("data-role-key");
+        const entry = data[key] || defaultLeadership[key];
+        if (!entry) return;
+        const nameEl = card.querySelector('[data-field="name"]');
+        const metaEl = card.querySelector('[data-field="meta"]');
+        if (nameEl) nameEl.textContent = entry.name;
+        if (metaEl) metaEl.textContent = entry.meta;
+      });
+    }
+
+    function readLeadershipFromDom() {
+      const state = {};
+      roleCards.forEach((card) => {
+        const key = card.getAttribute("data-role-key");
+        const nameEl = card.querySelector('[data-field="name"]');
+        const metaEl = card.querySelector('[data-field="meta"]');
+        state[key] = {
+          name: (nameEl?.textContent || "").trim() || defaultLeadership[key].name,
+          meta: (metaEl?.textContent || "").trim() || defaultLeadership[key].meta
+        };
+      });
+      return state;
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(LEADERSHIP_STORAGE_KEY) || "null");
+      applyLeadership(saved ? { ...defaultLeadership, ...saved } : defaultLeadership);
+    } catch (_) {
+      applyLeadership(defaultLeadership);
+    }
+
+    roleCards.forEach((card) => {
+      card.addEventListener("input", () => {
+        try {
+          localStorage.setItem(LEADERSHIP_STORAGE_KEY, JSON.stringify(readLeadershipFromDom()));
+        } catch (_) {}
+      });
+    });
+
+    document.getElementById("resetLeadershipBtn")?.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(LEADERSHIP_STORAGE_KEY);
+      } catch (_) {}
+      applyLeadership(defaultLeadership);
+    });
+
+    // Stateless registration form: validate, flush, clear, and show "Submissions successful"
+    const regForm = document.getElementById("registrationForm");
+    const nameInput = document.getElementById("studentName");
+    const regInput = document.getElementById("regNumber");
+    const formError = document.getElementById("formError");
+    const submissionBanner = document.getElementById("submissionBanner");
+
+    regForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nameVal = (nameInput?.value || "").trim();
+      const regVal = (regInput?.value || "").trim();
+
+      if (!nameVal || !regVal) {
+        if (formError) {
+          formError.textContent = "Please enter both your name and registration number.";
+          formError.classList.remove("hidden");
+        }
+        submissionBanner?.classList.add("hidden");
+        return;
+      }
+
+      formError?.classList.add("hidden");
+      regForm.reset();
+      submissionBanner?.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
